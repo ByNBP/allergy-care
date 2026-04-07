@@ -30,23 +30,24 @@ struct AllergyHealthPage {
 
 
   build() {
-    List({ space: 12 }) {
+    List({ space: 16 }) {
       ListItem() {
         Column({ space: 8 }) {
           Text($r('app.string.app_title'))
-            .fontSize(24)
+            .fontSize(28)
             .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.title_color'))
-            .margin({ top: 20 })
+            .margin({ top: 40 })
         }
         .width('100%')
       }
 
       // Pollen Section
       ListItem() {
-        Column({ space: 8 }) {
+        Column({ space: 12 }) {
           Text($r('app.string.pollen_label'))
-            .fontSize(16)
+            .fontSize(20)
+            .fontWeight(FontWeight.Medium)
             .fontColor($r('app.color.section_title_color'))
 
           Row({ space: 10 }) {
@@ -57,47 +58,51 @@ struct AllergyHealthPage {
 
           if (this.pollenLevel === 'High') {
             Text($r('app.string.pollen_warning_high'))
-              .fontSize(14)
+              .fontSize(16)
               .fontColor($r('app.color.error_color'))
               .textAlign(TextAlign.Center)
+              .padding({ left: 20, right: 20 })
           }
         }
         .width('100%')
       }
 
-      ListItem() { Divider().strokeWidth(1).color('#333') }
+      ListItem() { Divider().strokeWidth(1).color('#222') }
 
       // Medication Section
       ListItem() {
-        Column({ space: 8 }) {
+        Column({ space: 12 }) {
           Text($r('app.string.medication_reminder_label'))
             .fontColor($r('app.color.section_title_color'))
-            .fontSize(16)
+            .fontSize(20)
+            .fontWeight(FontWeight.Medium)
 
           if (!this.medActive) {
             Button($r('app.string.medication_set_timer'))
-              .borderRadius(20)
+              .borderRadius(24)
               .backgroundColor($r('app.color.success_color'))
-              .width(120)
-              .height(40)
+              .width(140)
+              .height(48)
               .onClick(() => this.startMedication())
           } else {
             Text(`${Math.floor(this.medRemaining / 60)}m ${this.medRemaining % 60}s`)
-              .fontSize(18)
-              .fontWeight(FontWeight.Medium)
+              .fontSize(24)
+              .fontWeight(FontWeight.Bold)
+              .fontColor(Color.White)
           }
         }
         .width('100%')
       }
 
-      ListItem() { Divider().strokeWidth(1).color('#333') }
+      ListItem() { Divider().strokeWidth(1).color('#222') }
 
       // Symptoms Section
       ListItem() {
-        Column({ space: 8 }) {
+        Column({ space: 12 }) {
           Text($r('app.string.symptoms_label'))
             .fontColor($r('app.color.section_title_color'))
-            .fontSize(16)
+            .fontSize(20)
+            .fontWeight(FontWeight.Medium)
 
           Slider({
             value: this.symptomLevel,
@@ -105,62 +110,71 @@ struct AllergyHealthPage {
             max: 10,
             step: 1
           })
-            .width('80%')
+            .width('85%')
+            .selectedColor($r('app.color.success_color'))
             .onChange(v => this.symptomLevel = v)
 
           Text($r('app.string.level_label', this.symptomLevel))
-            .fontSize(14)
+            .fontSize(18)
+            .fontWeight(FontWeight.Medium)
             .fontColor(this.symptomColor())
         }
         .width('100%')
       }
 
-      ListItem() { Divider().strokeWidth(1).color('#333') }
+      ListItem() { Divider().strokeWidth(1).color('#222') }
 
       // Breathing Section
       ListItem() {
-        Column({ space: 12 }) {
+        Column({ space: 16 }) {
           Text($r('app.string.breathing_label'))
             .fontWeight(FontWeight.Medium)
             .fontColor($r('app.color.section_title_color'))
-            .fontSize(16)
+            .fontSize(20)
 
           this.BreathingCircle()
 
           Text(this.breathingText)
-            .fontSize(18)
-            .fontWeight(FontWeight.Medium)
+            .fontSize(22)
+            .fontWeight(FontWeight.Bold)
+            .fontColor(Color.White)
 
-          Row({ space: 12 }) {
+          Row({ space: 16 }) {
             Button($r('app.string.start_label'))
-              .width(80)
-              .height(36)
+              .width(90)
+              .height(48)
+              .borderRadius(24)
               .onClick(() => this.startBreathing())
 
             Button($r('app.string.stop_label'))
-              .width(80)
-              .height(36)
+              .width(90)
+              .height(48)
+              .borderRadius(24)
               .backgroundColor($r('app.color.stop_button_color'))
               .onClick(() => this.stopBreathing())
           }
-          .margin({ bottom: 40 })
+          .margin({ bottom: 60 })
         }
         .width('100%')
       }
     }
     .width('100%')
     .height('100%')
+    .backgroundColor(Color.Black)
     .alignListItem(ListItemAlign.Center)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
   }
   //Builders
 
   @Builder
   pollenButton(level: string, label: Resource) {
     Button(label)
-      .width(50)
-      .height(40)
-      .borderRadius(16)
-      .fontSize(14)
+      .width(56)
+      .height(48)
+      .borderRadius(12)
+      .fontSize(16)
+      .fontWeight(FontWeight.Medium)
       .backgroundColor(this.pollenLevel === level ? $r('app.color.active_pollen_color') : $r('app.color.inactive_pollen_color'))
       .onClick(() => this.pollenLevel = level)
   }
