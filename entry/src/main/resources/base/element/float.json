@@ -1,8 +1,24 @@
 {
   "float": [
     {
-      "name": "page_text_font_size",
-      "value": "50fp"
+      "name": "safe_zone_top",
+      "value": "40vp"
+    },
+    {
+      "name": "touch_target_min",
+      "value": "48vp"
+    },
+    {
+      "name": "title_font_size",
+      "value": "28fp"
+    },
+    {
+      "name": "section_title_font_size",
+      "value": "16fp"
+    },
+    {
+      "name": "content_font_size",
+      "value": "20fp"
     }
   ]
 }

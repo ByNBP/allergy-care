@@ -35,6 +35,9 @@
     { "name": "ready_label", "value": "Ready" },
     { "name": "inhale_label", "value": "Inhale" },
     { "name": "hold_label", "value": "Hold" },
-    { "name": "exhale_label", "value": "Exhale" }
+    { "name": "exhale_label", "value": "Exhale" },
+    { "name": "eco_steps_label", "value": "Eco-Step Tracker" },
+    { "name": "steps_label", "value": "Steps" },
+    { "name": "co2_saved_label", "value": "g CO2 Saved" }
   ]
 }
