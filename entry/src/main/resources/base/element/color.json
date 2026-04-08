@@ -2,15 +2,23 @@
   "color": [
     {
       "name": "start_window_background",
+      "value": "#000000"
+    },
+    {
+      "name": "black",
+      "value": "#000000"
+    },
+    {
+      "name": "white",
       "value": "#FFFFFF"
     },
     {
       "name": "title_color",
-      "value": "#601F9E"
+      "value": "#A881FF"
     },
     {
       "name": "section_title_color",
-      "value": "#F7E194"
+      "value": "#FFD700"
     },
     {
       "name": "active_pollen_color",
@@ -18,7 +26,7 @@
     },
     {
       "name": "inactive_pollen_color",
-      "value": "#333333"
+      "value": "#262626"
     },
     {
       "name": "success_color",
@@ -26,19 +34,23 @@
     },
     {
       "name": "warning_color",
-      "value": "#FFA500"
+      "value": "#FF9800"
     },
     {
       "name": "error_color",
-      "value": "#FF0000"
+      "value": "#F44336"
     },
     {
       "name": "pulse_color",
-      "value": "#0000FF"
+      "value": "#4FC3F7"
     },
     {
       "name": "stop_button_color",
-      "value": "#B71C1C"
+      "value": "#D32F2F"
+    },
+    {
+      "name": "divider_color",
+      "value": "#333333"
     }
   ]
 }
