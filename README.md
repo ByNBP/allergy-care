@@ -2,6 +2,12 @@
 
 # Allergy Care
 
+## What's new
+- **Persistent Health State**: Pollen levels and symptom scores are now saved automatically and persist across app restarts using @kit.ArkData.
+- **System-level Reminders**: Medication timers now use the system reminderAgentManager to ensure alerts trigger even if the app is closed.
+- **Proactive Pollen Alerts**: Immediate local notifications are sent when pollen risk reaches "High" levels.
+- **Architecture Refactor**: Migrated to a service-oriented MVVM architecture with @Observed ViewModels for better reactivity and testability.
+
 Allergy Care is a lightweight wearable application designed to help users manage allergy-related health conditions through quick daily chekcs, reminders and guided breathing exercises. The app uses a single-page scrollable layout to ensure all features remain accessible on small wearable displays
 
 # Preview
@@ -45,7 +51,7 @@ Guides users through a short breathing exercise with visual animations to help r
 
 ```
 /entry/src/main
-├───ets       
+├───ets
     └───pages
             Index.ets
 
